@@ -1,0 +1,50 @@
+{
+  "section_3_1": {
+    "episodes": "episodes.csv",
+    "tasks": "tasks.json",
+    "stages_by_pool": {
+      "A": [
+        "pool_a_pre_drift"
+      ],
+      "B": [
+        "pool_b_diag_kon",
+        "pool_b_diag_koff",
+        "pool_b_cand_retire",
+        "pool_b_cand_revise"
+      ],
+      "C": [
+        "pool_c_post_approval"
+      ],
+      "R": [
+        "pool_r_post_rollback"
+      ]
+    }
+  },
+  "table_2": {
+    "source": "episodes.csv",
+    "stage": "pool_c_post_approval",
+    "group_by": "strategy",
+    "mean_columns": [
+      "elapsed_seconds",
+      "requests",
+      "prompt_tokens"
+    ],
+    "success_column": "workflow_success",
+    "results": "summary.json#/pool_c"
+  },
+  "figure_2": {
+    "record": "revisions/autocomplete-69014.json",
+    "episode_key": "run_id",
+    "panels": {
+      "A": "run_on",
+      "B": "diagnostic",
+      "C": [
+        "k0",
+        "k1"
+      ],
+      "D": "decisions",
+      "E": "version_validation"
+    },
+    "ui": "../../../web/src/next/demo.ts"
+  }
+}

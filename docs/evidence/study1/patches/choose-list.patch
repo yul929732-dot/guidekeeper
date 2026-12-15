@@ -1,0 +1,30 @@
+diff --git a/miniwob/html/miniwob/choose-list.html b/miniwob/html/miniwob/choose-list.html
+index 654715e..ecf08f2 100644
+--- a/miniwob/html/miniwob/choose-list.html
++++ b/miniwob/html/miniwob/choose-list.html
+@@ -33,8 +33,25 @@ var genProblem = function() {
+   var gt_txt = ITEMS[ix];
+   d3.select('#query').html('Select ' + gt_txt + ' from the list and click Submit.');
+ 
++  window.__wkg_patch_state = { applied: false, unapplied_submit: false };
++  var applyBtn = div.append('button').attr('id', 'applybtn').attr('type', 'button').html('Apply');
++  var statusSpan = div.append('span').attr('id', 'apply-status').attr('style', 'font-size:9px;margin-left:4px;').html('Pending: click Apply');
++  sel.on('change', function(){
++    window.__wkg_patch_state.applied = false;
++    statusSpan.html('Pending: click Apply');
++  });
++  applyBtn.on('click', function(){
++    window.__wkg_patch_state.applied = true;
++    statusSpan.html('Applied');
++  });
+   var btn = div.append('button').html('Submit');
+   btn.attr('class', 'secondary-action');
++  btn[0][0].addEventListener('click', function(){
++    if (!window.__wkg_patch_state.applied) {
++      window.__wkg_patch_state.unapplied_submit = true;
++      document.getElementById('options').selectedIndex = 0;
++    }
++  }, true);
+   btn.on('click', function(){
+     var sel = document.getElementById('options');
+     var sel_txt = sel.options[sel.selectedIndex].innerHTML;

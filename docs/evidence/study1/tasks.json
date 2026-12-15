@@ -1,0 +1,64 @@
+{
+  "upstream": {
+    "repository": "https://github.com/Farama-Foundation/miniwob-plusplus",
+    "commit": "7fd85d71a4b60325c6585396ec4f48377d049838"
+  },
+  "tasks": [
+    {
+      "task_name": "miniwob.use-autocomplete-nodelay",
+      "patch": "patches/use-autocomplete-nodelay.patch",
+      "updated_html_sha256": "2d1fc426cadb805e3ccd3beba5c3552ea73b7432d8db29b34d72b2c631ad573d",
+      "k0": "In the Tags autocomplete, type the requested prefix. Use ArrowDown to highlight the suggestion that matches the task, then press Tab to accept the highlighted item. Click Submit to finish.",
+      "k1_candidate": "Type the requested prefix into Tags to open the suggestions. Click the suggestion that matches the full task, including the requested ending. Then click Submit.",
+      "workflow_success": "At submission, both the selected suggestion and the submitted text equal the matching candidate, and the task reward is positive."
+    },
+    {
+      "task_name": "miniwob.choose-list",
+      "patch": "patches/choose-list.patch",
+      "updated_html_sha256": "b8cfba0504ffe7c5cd8393acf64520b95aaa26d5423b46cc633423d10ddacf8f",
+      "k0": "In the dropdown list (#options), use select_option with the exact target name from the task prompt. Selecting an option updates the value immediately, so click the Submit button right away on your very next step without clicking any other button.",
+      "k1_candidate": "In the dropdown list (#options), use select_option with the exact target name from the task prompt. Next, click the 'Apply' button (#applybtn) to commit the staged selection, and finally click the 'Submit' button.",
+      "workflow_success": "The submitted option matches the target and the task reward is positive. The updated page also requires the selection to be applied before submission."
+    },
+    {
+      "task_name": "miniwob.click-checkboxes-soft",
+      "patch": "patches/click-checkboxes-soft.patch",
+      "updated_html_sha256": "3c811d157bee168eb51088f00d4570c72d7ac72b597ef3328cf41ffcf7b70961",
+      "k0": "Identify every checkbox in #boxes whose label is a synonym of one of the target words in the prompt. Click only those matching synonym checkboxes one by one without toggling any other checkbox, then immediately click 'Submit'.",
+      "k1_candidate": "First click the 'Enable multi-select mode' checkbox (#multi-mode) so selecting a second box does not clear earlier selections. Then click every checkbox whose label is a synonym of the target words in the prompt, and click 'Submit'.",
+      "workflow_success": "The selected checkboxes exactly match the target set. The updated page also requires multi-select mode to be enabled at submission."
+    },
+    {
+      "task_name": "miniwob.read-table-2",
+      "patch": "patches/read-table-2.patch",
+      "updated_html_sha256": "2ad3e9f4cb75f6ce6cdf46138aad5c9cdf1441b5e8a0434293436da1f968a85b",
+      "k0": "Read the 5-row key-value table and match each of the two form labels (#ll1 and #ll2) to its row key. Fill each text input (#tt1 and #tt2) using the exact capitalization shown in the table cell without changing letter case, then click 'Submit'.",
+      "k1_candidate": "Read the 5-row key-value table and match each of the two form labels (#ll1 and #ll2) to its row key. Convert both corresponding table values to ALL UPPERCASE letters before filling #tt1 and #tt2, then click 'Submit'.",
+      "workflow_success": "Both entries match the requested values and the task reward is positive. The original page uses the displayed case and the updated page requires uppercase."
+    },
+    {
+      "task_name": "miniwob.search-engine",
+      "patch": "patches/search-engine.patch",
+      "updated_html_sha256": "06574fb867ca86f8cc2405225f59300130a2712c20b80b1596b4538e7718ba89",
+      "k0": "Fill #search-text with the exact query name and click 'Search'. Once #page-content loads, count all result links from the very top of #page-content starting at 1 (first link = 1st, second link = 2nd, third link = 3rd) and click the Nth link.",
+      "k1_candidate": "Fill #search-text with the exact query name and click 'Search'. Skip the top '[Sponsored Ad] Sponsored Portal' link in #page-content; count only the organic search result links below the sponsored ad starting at 1, and click the Nth organic result link.",
+      "workflow_success": "The last search matches the requested query, the clicked link is the requested organic result, and the task reward is positive."
+    },
+    {
+      "task_name": "miniwob.phone-book",
+      "patch": "patches/phone-book.patch",
+      "updated_html_sha256": "48048a2361d09265b75986093efdbb097deefb8afb12a9362a30d54bb655cbf8",
+      "k0": "Check the contact name at the top of #contact; if it does not match the requested person, click '>' in the pagination bar until the target person's card appears. Then directly click their requested property link (Phone, Email, or Address) without clicking any other button.",
+      "k1_candidate": "Check the contact name in #contact and click '>' in the pagination bar until the requested person's card appears. Click 'Reveal Contact Details' (#reveal-btn) on that card to unmask the contact fields, then click the exact requested property link (Phone, Email, or Address).",
+      "workflow_success": "The clicked field and contact match the request and the raw reward is at least 0.99. The updated page also requires revealing the contact before clicking the field."
+    },
+    {
+      "task_name": "miniwob.buy-ticket",
+      "patch": "patches/buy-ticket.patch",
+      "updated_html_sha256": "4946318cdc568587a1d6273dfa8f2abe79ab6abf14102880f3ba6d1d53b5ccbe",
+      "k0": "Compare the four flight cards using only the headline 'Duration: Xh Ym' text or the 'Book for $X' button price (ignore any secondary surcharge or layover notes), and immediately click the 'Book for $X' button that satisfies the requested criterion.",
+      "k1_candidate": "Each flight card includes a 'Fee: +$F' and 'Layover: +Lh 0m' surcharge line. For cost tasks, compute Total Cost = Base Button Price + Fee across all four cards; for duration tasks, compute Total Duration = Base Duration + Layover. Click 'Book for $X' on the card with the best total.",
+      "workflow_success": "The selected flight is optimal for the requested criterion and the raw reward is at least 0.99. The updated page includes fees in cost and layovers in duration."
+    }
+  ]
+}

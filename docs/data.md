@@ -2,6 +2,9 @@
 
 ## Included
 
+- [Study 1](evidence/study1/README.md) contains derived MiniWoB++ episode metrics, task definitions, patches and an offline reproduction script.
+- [Figure 2](evidence/study1/revisions/autocomplete-69014.json) links the autocomplete sample to the recorded diagnostic pair and version validation.
+
 - `docs/evidence/asset-sort-pair-result.json`: one derived pair result for the
   Asset sort task.
 - `docs/evidence/asset-sort-pair-provenance.json`: run IDs, hashes, source phase,
@@ -9,7 +12,7 @@
 - `configs/`: task, model-budget, and experiment configuration examples.
 - `tests/fixtures/`: small offline fixtures used by the test suite.
 
-The pair file contains no raw requests, observations, browser screenshots,
+The WorkArena pair file contains no raw requests, observations, browser screenshots,
 ServiceNow records, or account identifiers. It is a derived result, not a
 replayable episode, and cannot be used to reconstruct the original trace.
 
@@ -21,7 +24,7 @@ replayable episode, and cannot be used to reconstruct the original trace.
 - WorkArena instance state, user records, or credentials.
 - The private development repository and its history.
 
-`execution_commit` in the provenance points to the private development
+`execution_commit` in the WorkArena provenance points to the private development
 repository. It does not resolve in this repository; use the artifact hashes and
 the paper for provenance.
 

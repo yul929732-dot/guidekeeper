@@ -16,7 +16,7 @@ import type {
 /**
  * 示例数据。仅在 /health 不可达时启用，顶栏持续显示「示例数据」。
  * 字段名、枚举值、ID pattern 与后端 contract 一致，渲染走同一条派生路径，不开小灶。
- * sha / id 的十六进制段是展示用假值，长度保持 64 位以免被误读为真实摘要。
+ * 自动补全案例来自 Study 1 的 seed 69014。事件、相对时间与 hash() 占位值用于界面演示。
  */
 
 const now = Date.now();
@@ -24,13 +24,20 @@ const iso = (minutesAgo: number) =>
   new Date(now - minutesAgo * 60_000).toISOString();
 const hash = (ch: string) => ch.repeat(64).slice(0, 64);
 
+const K0 =
+  "In the Tags autocomplete, type the requested prefix. Use ArrowDown to highlight the suggestion that matches the task, then press Tab to accept the highlighted item. Click Submit to finish.";
+const K1 =
+  "Type the requested prefix into Tags to open the suggestions. Click the suggestion that matches the full task, including the requested ending. Then click Submit.";
+const REVISION_ID =
+  "candidate_c816e1997f2ffb95931892677d8960f212af1ec11aab00fb881a8b556545bb64";
 const OKU = "miniwob-autocomplete-tab";
 const RUN_ON = "db43c3d00c2c400eba82a6a373589416";
 const RUN_OFF = "61e2fa19df1f4da88edfd336acc227fc";
 const RUN_ERR = "7f21c0de93b14a2e8c6f5d0a1b2c3d4e";
 const RUN_GUARD = "a91f0c22e5d34b7f9a8c1e2d3f4a5b6c";
 const RUN_SINGLE = "b04c9e17f2a34c8d9e0f1a2b3c4d5e6f";
-const PAIR_ID = "pair_65c0628b93cc7aa9665948ae4475e3feaccfac9ed9e019e588c32146677833fa";
+const PAIR_ID =
+  "pair_65c0628b93cc7aa9665948ae4475e3feaccfac9ed9e019e588c32146677833fa";
 const CAND_1 = `candidate_${hash("1")}`;
 const DEC_REJECT = "dec-7a31";
 
@@ -354,9 +361,9 @@ export const demoSnapshot: KnowledgeVersion = {
   oku_id: OKU,
   version: 1,
   purpose: "miniwob_oku_replay",
-  content:
-    "In the Tags autocomplete, use ArrowDown to highlight the suggestion that matches the task, then press Tab to accept it.",
-  content_sha256: "782f57af67baaae3f617c53655453aa4e2600902e5fd4324ac1a71d0681f219a",
+  content: K0,
+  content_sha256:
+    "782f57af67baaae3f617c53655453aa4e2600902e5fd4324ac1a71d0681f219a",
   scope_task: "miniwob.use-autocomplete-nodelay",
   placement: "language",
   lifecycle: "active",
@@ -381,7 +388,7 @@ function demoEpisode(
           : reward === null
             ? "budget_exceeded"
             : "succeeded",
-      evaluation: { reward, terminated: true, truncated: false, steps: 4 },
+      evaluation: { reward, terminated: true, truncated: false, steps: 6 },
       knowledge_selection: {
         available,
         selected: available,
@@ -454,14 +461,34 @@ function step(
 export const demoSteps: Record<string, StepView[]> = {
   [RUN_ON]: [
     step(0, "click [input] 'Tags'", 0, "autocomplete field focused"),
-    step(1, "type 'So'", 0, "menu shows Solomon Islands / Somalia / South Africa / South Sudan"),
-    step(2, "press Tab on the highlighted suggestion", 0, "menu dismissed; field still contains 'So'"),
+    step(
+      1,
+      "type 'So'",
+      0,
+      "menu shows Solomon Islands / Somalia / South Africa / South Sudan",
+    ),
+    step(
+      2,
+      "press Tab on the highlighted suggestion",
+      0,
+      "menu dismissed; field still contains 'So'",
+    ),
     step(3, "submit the field", 0, "submitted 'So'; task failed"),
   ],
   [RUN_OFF]: [
     step(0, "click [input] 'Tags'", 0, "autocomplete field focused"),
-    step(1, "type 'So'", 0, "menu shows Solomon Islands / Somalia / South Africa / South Sudan"),
-    step(2, "click the matching suggestion", 0, "field contains 'South Africa'"),
+    step(
+      1,
+      "type 'So'",
+      0,
+      "menu shows Solomon Islands / Somalia / South Africa / South Sudan",
+    ),
+    step(
+      2,
+      "click the matching suggestion",
+      0,
+      "field contains 'South Africa'",
+    ),
     step(3, "submit the field", 1, "submitted 'South Africa'; task succeeded"),
   ],
   [RUN_ERR]: [
@@ -524,12 +551,13 @@ const side = (
   setup_confirmed: true,
   initially_unsolved: true,
   integrity_valid: true,
-  status: "succeeded",
-  evaluation: { reward, terminated: true, truncated: false, steps: 4 },
+  status: run === RUN_ON ? "task_failed" : "succeeded",
+  evaluation: { reward, terminated: true, truncated: false, steps: 6 },
   actual_requests: requests,
   exposure_confirmed: exposureConfirmed,
   normal_native_end: true,
-  state_sha256: null,
+  state_sha256:
+    "c7f2002c7049ac3b9a5cd78d0d477d64076ddbb0973f32b7ea75d83dd6e02a96",
   state_truncated: false,
   initial_sort: null,
   observed_model_ids: [],
@@ -603,9 +631,9 @@ export const demoVersions: Version[] = [
       ...demoSnapshot,
       version: 1,
       lifecycle: "active",
-      content:
-        "In the Tags autocomplete, use ArrowDown to highlight the suggestion that matches the task, then press Tab to accept it.",
-      content_sha256: "782f57af67baaae3f617c53655453aa4e2600902e5fd4324ac1a71d0681f219a",
+      content: K0,
+      content_sha256:
+        "782f57af67baaae3f617c53655453aa4e2600902e5fd4324ac1a71d0681f219a",
     },
     registered_at: iso(60 * 24 * 6),
   },
@@ -614,9 +642,9 @@ export const demoVersions: Version[] = [
       ...demoSnapshot,
       version: 2,
       lifecycle: "active",
-      content:
-        "Type the requested prefix into Tags. Click the suggestion that matches the full task, including the requested ending. Then click Submit.",
-      content_sha256: "eac7a0ec30ed93c9512c62d52a086e85fb9fa7c57babf278f758bf9357e347ae",
+      content: K1,
+      content_sha256:
+        "eac7a0ec30ed93c9512c62d52a086e85fb9fa7c57babf278f758bf9357e347ae",
     },
     registered_at: iso(60 * 24 * 2),
   },
@@ -655,7 +683,7 @@ export const demoDecisions: Decision[] = [
       reason:
         "Paired validation passed on Pool B; activate revised Click guidance.",
       expected_revision: 1,
-      candidate_id: CAND_1,
+      candidate_id: REVISION_ID,
       target_version: null,
       basis: "research_validation",
       validation_id:
@@ -751,8 +779,7 @@ const rationale = (index: number, code: string, text: string) => ({
 
 export const demoCandidates: Candidate[] = [
   {
-    candidate_id:
-      "candidate_c816e1997f2ffb95931892677d8960f212af1ec11aab00fb881a8b556545bb64",
+    candidate_id: REVISION_ID,
     created_at: iso(150),
     proposal: {
       draft: {
@@ -765,8 +792,7 @@ export const demoCandidates: Candidate[] = [
             "782f57af67baaae3f617c53655453aa4e2600902e5fd4324ac1a71d0681f219a",
         },
         scope_task: "miniwob.use-autocomplete-nodelay",
-        target_content:
-          "Type the requested prefix into Tags. Click the suggestion that matches the full task, including the requested ending. Then click Submit.",
+        target_content: K1,
         target_content_sha256:
           "eac7a0ec30ed93c9512c62d52a086e85fb9fa7c57babf278f758bf9357e347ae",
         rationales: [

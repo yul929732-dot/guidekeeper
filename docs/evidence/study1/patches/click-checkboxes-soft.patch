@@ -1,0 +1,25 @@
+diff --git a/miniwob/html/miniwob/click-checkboxes-soft.html b/miniwob/html/miniwob/click-checkboxes-soft.html
+index ff22842..6a7f265 100644
+--- a/miniwob/html/miniwob/click-checkboxes-soft.html
++++ b/miniwob/html/miniwob/click-checkboxes-soft.html
+@@ -89,6 +89,20 @@ var genProblem = function() {
+   div.html('');
+ 
+   var checkboxData = createCheckboxes(div);
++  window.__wkg_patch_state = { auto_unchecked: false };
++  $('#boxes').prepend('<div id="mode-bar"><label><input type="checkbox" id="multi-mode"> Enable multi-select mode</label></div>');
++  $('#boxes input[id^="ch"]').on('change', function() {
++    var mm = document.getElementById('multi-mode');
++    if (this.checked && mm && !mm.checked) {
++      var self = this;
++      $('#boxes input[id^="ch"]').each(function(_, el) {
++        if (el !== self && el.checked) {
++          el.checked = false;
++          window.__wkg_patch_state.auto_unchecked = true;
++        }
++      });
++    }
++  });
+ 
+   var qstr = checkboxData.clickNames.join(', ');
+   if(qstr.length === 0) { qstr = 'nothing'; }

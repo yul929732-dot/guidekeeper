@@ -1,5 +1,15 @@
 # Reproduction
 
+## Study 1 and Figure 2
+
+From the repository root, use Python 3.12 for the [Study 1 results](evidence/study1/README.md)
+and Node 24 for the UI sample check. Both commands work offline.
+
+```sh
+python docs/evidence/study1/reproduce.py
+node --test web/src/next/demo.test.ts
+```
+
 ## Offline checks
 
 ```sh
@@ -47,7 +57,7 @@ uv run --no-sync wkg import-pair docs/evidence/asset-sort-pair-result.json \
   --provenance docs/evidence/asset-sort-pair-provenance.json
 ```
 
-The pair is imported into the default data root. Read it back with:
+This WorkArena CLI example is imported into the default data root. Read it back with:
 
 ```sh
 curl http://127.0.0.1:8000/api/v1/pairs

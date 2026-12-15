@@ -1,0 +1,80 @@
+{
+  "task_name": "miniwob.use-autocomplete-nodelay",
+  "seed": 69014,
+  "initial_state_sha256": "c7f2002c7049ac3b9a5cd78d0d477d64076ddbb0973f32b7ea75d83dd6e02a96",
+  "oku_id": "miniwob-autocomplete-tab",
+  "k0": "In the Tags autocomplete, type the requested prefix. Use ArrowDown to highlight the suggestion that matches the task, then press Tab to accept the highlighted item. Click Submit to finish.",
+  "k1": "Type the requested prefix into Tags to open the suggestions. Click the suggestion that matches the full task, including the requested ending. Then click Submit.",
+  "run_on": {
+    "run_id": "db43c3d00c2c400eba82a6a373589416",
+    "exposure": "full",
+    "submitted_value": "So",
+    "official_reward": 0.0,
+    "workflow_success": false,
+    "requests": 6,
+    "prompt_tokens": 6633,
+    "completion_tokens": 80
+  },
+  "run_off": {
+    "run_id": "61e2fa19df1f4da88edfd336acc227fc",
+    "exposure": "absent",
+    "submitted_value": "South Africa",
+    "official_reward": 1.0,
+    "workflow_success": true,
+    "requests": 6,
+    "prompt_tokens": 5952,
+    "completion_tokens": 74
+  },
+  "run_candidate": {
+    "run_id": "12d82324019f47eb93527d247e6a4092",
+    "exposure": "full",
+    "submitted_value": "South Africa",
+    "official_reward": 1.0,
+    "workflow_success": true,
+    "requests": 3,
+    "prompt_tokens": 3068,
+    "completion_tokens": 60
+  },
+  "diagnostic": {
+    "comparison_id": "comparison_65c0628b93cc7aa9665948ae4475e3feaccfac9ed9e019e588c32146677833fa",
+    "comparison_type": "knowledge_on_off",
+    "status": "failed",
+    "causal_effect": "not_supported",
+    "eligible_pairs": 17,
+    "control_run_id": "61e2fa19df1f4da88edfd336acc227fc",
+    "treatment_run_id": "db43c3d00c2c400eba82a6a373589416"
+  },
+  "version_validation": {
+    "comparison_id": "comparison_350b7d49bfbaf53583f5e5099bf7f535307f5582e10f0bc23c6ea5f6189dcc8a",
+    "comparison_type": "version",
+    "status": "passed",
+    "causal_effect": "supported",
+    "eligible_pairs": 21,
+    "control_run_id": "db43c3d00c2c400eba82a6a373589416",
+    "treatment_run_id": "12d82324019f47eb93527d247e6a4092",
+    "candidate_id": "candidate_c816e1997f2ffb95931892677d8960f212af1ec11aab00fb881a8b556545bb64",
+    "validation_id": "validation_d707107f0628d295cc1357c1d8d719840795be88ef6a2a92da3f86a2e07b7ed2",
+    "validation_status": "passed"
+  },
+  "decisions": [
+    {
+      "decision_id": "init-v1",
+      "action": "initialize",
+      "previous_version": null,
+      "selected_version": 1
+    },
+    {
+      "decision_id": "study1-activate-v2",
+      "action": "activate",
+      "previous_version": 1,
+      "selected_version": 2
+    },
+    {
+      "decision_id": "study1-revise-rollback-v1",
+      "action": "rollback",
+      "previous_version": 2,
+      "selected_version": 1
+    }
+  ],
+  "final_active_version": 1
+}

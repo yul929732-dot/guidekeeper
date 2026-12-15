@@ -8,8 +8,13 @@ repository for the exact terms.
 - AgentLab 0.4.2
 - BrowserGym 0.14.3
 - BrowserGym-WorkArena 0.5.3
-- MiniWoB++ (the patch under configs/miniwob is derived from upstream commit
-  7fd85d71a4b60325c6585396ec4f48377d049838)
+- MiniWoB++ (MIT License). The patches in configs/miniwob and
+  docs/evidence/study1/patches are derived from Farama-Foundation/miniwob-plusplus
+  at commit 7fd85d71a4b60325c6585396ec4f48377d049838.
+  Copyright 2016 OpenAI (as part of https://github.com/openai/universe)
+  Copyright 2018 The Board of Trustees of The Leland Stanford Junior University
+  Copyright 2022 Farama Foundation
+  https://github.com/Farama-Foundation/miniwob-plusplus/blob/7fd85d71a4b60325c6585396ec4f48377d049838/LICENSE
 - React, React DOM, Vite, Tailwind CSS, and the packages listed in
   web/package-lock.json
 

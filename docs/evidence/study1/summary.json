@@ -1,0 +1,68 @@
+{
+  "episodes": 1236,
+  "pools": {
+    "A": 70,
+    "B": 840,
+    "C": 315,
+    "R": 11
+  },
+  "pool_a": {
+    "success": 62,
+    "total": 70
+  },
+  "pool_b": {
+    "pool_b_diag_kon": {
+      "success": 75,
+      "total": 210
+    },
+    "pool_b_diag_koff": {
+      "success": 114,
+      "total": 210
+    },
+    "pool_b_cand_retire": {
+      "success": 117,
+      "total": 210
+    },
+    "pool_b_cand_revise": {
+      "success": 183,
+      "total": 210
+    }
+  },
+  "pool_c": {
+    "no_governance": {
+      "success": 41,
+      "total": 105,
+      "success_percent": 39.05,
+      "mean_duration_s": 27.53,
+      "mean_llm_calls": 3.1,
+      "mean_prompt_tokens": 3449.4,
+      "prompt_token_observations": 105
+    },
+    "retirement_only": {
+      "success": 62,
+      "total": 105,
+      "success_percent": 59.05,
+      "mean_duration_s": 32.04,
+      "mean_llm_calls": 3.93,
+      "mean_prompt_tokens": 4060.7,
+      "prompt_token_observations": 105
+    },
+    "full_governance": {
+      "success": 92,
+      "total": 105,
+      "success_percent": 87.62,
+      "mean_duration_s": 30.03,
+      "mean_llm_calls": 3.3,
+      "mean_prompt_tokens": 3696.5,
+      "prompt_token_observations": 104
+    }
+  },
+  "missing_prompt_tokens": [
+    {
+      "task": "miniwob.choose-list",
+      "seed": 116017,
+      "strategy": "full_governance"
+    }
+  ],
+  "pool_r_restored": 11
+}

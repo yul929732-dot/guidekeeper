@@ -1,0 +1,38 @@
+diff --git a/miniwob/html/miniwob/search-engine.html b/miniwob/html/miniwob/search-engine.html
+index 513170a..0e745b1 100644
+--- a/miniwob/html/miniwob/search-engine.html
++++ b/miniwob/html/miniwob/search-engine.html
+@@ -105,11 +105,24 @@ var bindClickEvents = function(problemSet){
+           for(var p=0;p<3;p++) createSearchElem(currentResults[p], startIndex+p);
+         }
+ 
++        if (page === 1) {
++          var adDiv = document.createElement('div');
++          adDiv.setAttribute('class', 'sponsored-row');
++          adDiv.innerHTML = '<span class="ad-badge">[Sponsored Ad]</span> <a href="#" class="sponsored-title" data-result="ad">Sponsored Portal</a>';
++          $('#page-content').prepend(adDiv);
++        }
++
+         $('#page-content a').unbind();
+         $('#page-content a').on('click', function(){
++          var linkIndex = this.getAttribute('data-result');
++          window.__wkg_patch_state.clicked_result = linkIndex;
++          if (linkIndex === 'ad') {
++            window.__wkg_patch_state.clicked_ad = true;
++            core.endEpisode(-1.0);
++            return false;
++          }
+           if(userSearch.toLowerCase() !== problemSet.expectedSearch.toLowerCase()) core.endEpisode(-1.0);
+           else {
+-            var linkIndex = this.getAttribute('data-result');
+             var r = linkIndex === problemSet.expectedIndex.toString() ? 1.0 : -1.0;
+             core.endEpisode(r, r > 0);
+           }
+@@ -123,6 +136,7 @@ var bindClickEvents = function(problemSet){
+ }
+ 
+ var genProblem = function() {
++  window.__wkg_patch_state = { clicked_ad: false, clicked_result: null };
+   resetUI();
+   var problemSet = searchEngine();
+ 

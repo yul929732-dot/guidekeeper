@@ -1,0 +1,58 @@
+diff --git a/miniwob/html/miniwob/phone-book.html b/miniwob/html/miniwob/phone-book.html
+index 5a421ca..fc85586 100644
+--- a/miniwob/html/miniwob/phone-book.html
++++ b/miniwob/html/miniwob/phone-book.html
+@@ -40,11 +40,29 @@ var DOMAINS = ['com', 'net', 'org', 'ca', 'us', 'gov', 'pizza', 'gg', 'tv', 'co.
+ var displayContact = function(contact, index){
+   var div = document.createElement('div');
+   div.innerHTML = DIV_TEMPLATE;
++  div.setAttribute('data-revealed', 'false');
+   div.getElementsByClassName('name')[0].innerHTML = contact.person;
+   div.getElementsByClassName('name')[0].setAttribute('data-index', index);
+-  div.getElementsByClassName('phone')[0].innerHTML = contact.phone;
+-  div.getElementsByClassName('email')[0].innerHTML = contact.email;
+-  div.getElementsByClassName('address')[0].innerHTML = contact.address;
++  var ph = div.getElementsByClassName('phone')[0];
++  var em = div.getElementsByClassName('email')[0];
++  var ad = div.getElementsByClassName('address')[0];
++  ph.setAttribute('data-real', contact.phone);
++  em.setAttribute('data-real', contact.email);
++  ad.setAttribute('data-real', contact.address);
++  ph.innerHTML = '[Hidden - click Reveal]';
++  em.innerHTML = '[Hidden - click Reveal]';
++  ad.innerHTML = '[Hidden - click Reveal]';
++  var revBtn = document.createElement('button');
++  revBtn.setAttribute('id', 'reveal-btn');
++  revBtn.setAttribute('type', 'button');
++  revBtn.innerHTML = 'Reveal Contact Details';
++  revBtn.onclick = function() {
++    div.setAttribute('data-revealed', 'true');
++    ph.innerHTML = ph.getAttribute('data-real');
++    em.innerHTML = em.getAttribute('data-real');
++    ad.innerHTML = ad.getAttribute('data-real');
++  };
++  div.insertBefore(revBtn, div.children[1]);
+   $('#contact').append(div);
+ }
+ 
+@@ -67,6 +85,12 @@ var bindClickEvents = function(problemSet, expectedDetails){
+ 
+       $('#contact a').unbind();
+       $('#contact a').on('click', function(){
++        var cardDiv = $(this).closest('#contact > div')[0];
++        if (!cardDiv || cardDiv.getAttribute('data-revealed') !== 'true') {
++          window.__wkg_patch_state.masked_click = true;
++          core.endEpisode(-1.0);
++          return false;
++        }
+         var linkIndex = $(this).parents('#contact').find('.name').attr('data-index');
+         var correctIndex = linkIndex === expectedDetails.index.toString() ? 1.0 : -1.0;
+         var correctProperty = expectedDetails.property === this.getAttribute('class') ? 1.0 : -1.0;
+@@ -150,6 +174,7 @@ var displayProblem = function(expectedContact){
+ }
+ 
+ var genProblem = function() {
++  window.__wkg_patch_state = { masked_click: false };
+   resetUI();
+ 
+   var problemSet = generateContacts();

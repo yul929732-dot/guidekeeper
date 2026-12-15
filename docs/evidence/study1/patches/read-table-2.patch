@@ -1,0 +1,46 @@
+diff --git a/miniwob/html/miniwob/read-table-2.html b/miniwob/html/miniwob/read-table-2.html
+index 31a5abd..7adcd65 100644
+--- a/miniwob/html/miniwob/read-table-2.html
++++ b/miniwob/html/miniwob/read-table-2.html
+@@ -96,6 +96,24 @@ var randomizeTable = function(expectedVals){
+ }
+ 
+ var bindClickEvents = function(expectedVals){
++  window.__wkg_patch_state = { raw_pair: null, verbatim_case_submit: false };
++  var subEl = document.getElementById('subbtn');
++  if (subEl._wkgCap) subEl.removeEventListener('click', subEl._wkgCap, true);
++  subEl._wkgCap = function() {
++    var r1 = d3.select('#tt1')[0][0].value;
++    var r2 = d3.select('#tt2')[0][0].value;
++    var k1 = d3.select('#ll1')[0][0].getAttribute('data-key');
++    var k2 = d3.select('#ll2')[0][0].getAttribute('data-key');
++    window.__wkg_patch_state.raw_pair = [r1, r2];
++    if (r1 === expectedVals[k1].toUpperCase() && r2 === expectedVals[k2].toUpperCase()) {
++      d3.select('#tt1')[0][0].value = expectedVals[k1];
++      d3.select('#tt2')[0][0].value = expectedVals[k2];
++    } else {
++      window.__wkg_patch_state.verbatim_case_submit = (r1 === expectedVals[k1] || r2 === expectedVals[k2]);
++      d3.select('#tt1')[0][0].value = '';
++    }
++  };
++  subEl.addEventListener('click', subEl._wkgCap, true);
+   d3.select('#subbtn').on('click', function(){
+     var t1 = d3.select('#tt1')[0][0].value;
+     var t2 = d3.select('#tt2')[0][0].value;
+@@ -133,13 +151,14 @@ window.onload = function() {
+   <div id="area">
+     <div id="tab"></div>
+     <div id="form">
++      <div id="format-note" style="font-size:8px;font-weight:bold;">Enter values in ALL UPPERCASE</div>
+       <div>
+         <label id="ll1"></label>
+-        <input type="text" id="tt1">
++        <input type="text" id="tt1" placeholder="UPPERCASE">
+       </div>
+       <div>
+         <label id="ll2"></label>
+-        <input type="text" id="tt2">
++        <input type="text" id="tt2" placeholder="UPPERCASE">
+       </div>
+       <button id="subbtn" class="secondary-action">Submit</button>
+     </div>

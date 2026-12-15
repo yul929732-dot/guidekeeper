@@ -1,0 +1,50 @@
+diff --git a/miniwob/html/miniwob/buy-ticket.html b/miniwob/html/miniwob/buy-ticket.html
+index 38154d6..0c1da63 100644
+--- a/miniwob/html/miniwob/buy-ticket.html
++++ b/miniwob/html/miniwob/buy-ticket.html
+@@ -215,6 +215,45 @@ var genProblem = function(){
+     createFlightElem(flightResults[i]);
+   }
+ 
++  var cards = Array.from(document.querySelectorAll('#area .flight'));
++  var basePrices = cards.map(function(c){ return parseInt(c.querySelector('.buy-ticket').getAttribute('data-price'), 10); });
++  var baseDurs = cards.map(function(c){ return parseInt(c.querySelector('.time-duration').getAttribute('data-duration'), 10); });
++  var naiveIdx = 0;
++  for (var k = 1; k < cards.length; k++) {
++    if (bookAction === 'cheapest cost' && basePrices[k] < basePrices[naiveIdx]) naiveIdx = k;
++    if (bookAction === 'most expensive cost' && basePrices[k] > basePrices[naiveIdx]) naiveIdx = k;
++    if (bookAction === 'shortest duration' && baseDurs[k] < baseDurs[naiveIdx]) naiveIdx = k;
++    if (bookAction === 'longest duration' && baseDurs[k] > baseDurs[naiveIdx]) naiveIdx = k;
++  }
++  var secondPriceIdx = -1, secondDurIdx = -1;
++  for (var m = 0; m < cards.length; m++) {
++    if (m === naiveIdx) continue;
++    if (secondPriceIdx === -1 || (bookAction === 'most expensive cost' && basePrices[m] > basePrices[secondPriceIdx]) || (bookAction === 'cheapest cost' && basePrices[m] < basePrices[secondPriceIdx])) {
++      secondPriceIdx = m;
++    }
++    if (secondDurIdx === -1 || (bookAction === 'longest duration' && baseDurs[m] > baseDurs[secondDurIdx]) || (bookAction === 'shortest duration' && baseDurs[m] < baseDurs[secondDurIdx])) {
++      secondDurIdx = m;
++    }
++  }
++  cards.forEach(function(card, idx) {
++    var fee = 20;
++    if (bookAction === 'cheapest cost') fee = (idx === naiveIdx) ? 900 : 20;
++    else if (bookAction === 'most expensive cost') fee = (idx === secondPriceIdx) ? 900 : 0;
++    var layoverHours = 0;
++    if (bookAction === 'shortest duration') layoverHours = (idx === naiveIdx) ? 12 : 0;
++    else if (bookAction === 'longest duration') layoverHours = (idx === secondDurIdx) ? 12 : 0;
++    var btnEl = card.querySelector('.buy-ticket');
++    var durEl = card.querySelector('.time-duration');
++    btnEl.setAttribute('data-price', basePrices[idx] + fee);
++    durEl.setAttribute('data-duration', baseDurs[idx] + layoverHours * 3600 * 1000);
++    var note = document.createElement('div');
++    note.setAttribute('class', 'surcharge-note');
++    note.setAttribute('style', 'font-size:9px;color:#900;margin-left:2px;');
++    note.innerHTML = 'Fee: +$' + fee + ' | Layover: +' + layoverHours + 'h 0m';
++    card.insertBefore(note, card.querySelector('.book'));
++  });
++  window.__wkg_patch_state = { naive_winner_idx: naiveIdx };
++
+   $('.buy-ticket').on('click', function(){
+     var $bought = $(this).parents('.flight');
+     var reward = rewardEpisode(bookAction, $bought);
